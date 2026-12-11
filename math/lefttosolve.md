@@ -44,33 +44,34 @@ kernel, which is very far.
 
 ## 2. Is real math getting done?
 
-In my local copy of the repository (a few days old) there are about **15,700 merged proof files**:
+As of 11 Dec 2026 (upstream `main`) there are about **62,500 merged proof files** and **44,300 statement files**.
+Many proof files are not whole problems but small steps of reductions, sometimes nested a dozen levels deep (one
+Ramsey-number chain is named `R1.H2.R1.H1.R1.H2…`). The biggest groups:
 
 | Source | Proof files |
 |---|---|
-| OEIS conjectures | ~8,300 |
-| MathOverflow questions | ~1,100 |
-| arXiv papers | ~330 |
-| Erdős problems (all variants together) | several hundred |
-| Math Stack Exchange, Open Problem Garden, Green's 100, and others | the rest |
+| MathOverflow questions | ~20,000 |
+| OEIS conjectures | ~16,500 |
+| Erdős #1052 (mostly reduction steps) | ~5,200 |
+| arXiv papers | ~2,800 |
+| Erdős #101, #142, #396, #107 (mostly reduction steps) | ~5,900 together |
 
 A merged proof does **not** count as an open problem solved. The site has a second step: every merged proof is
 reviewed to decide whether it actually settled the original problem (`content/open_review.json`). So far:
 
 | Review verdict | Count | Meaning |
 |---|---|---|
-| confirmed | 2,489 | the statement matches the problem, and the problem really was open |
-| known | 3,056 | correct, but the answer was already known (for example in a paper, or in the OEIS entry itself) |
-| flagged | 706 | **the Lean statement does not say what the problem says**, so the open problem is not solved |
-| not yet reviewed | the rest | about 9,000 proofs |
+| confirmed | 3,099 | the statement matches the problem, and the problem really was open |
+| known | 4,569 | correct, but the answer was already known (for example in a paper, or in the OEIS entry itself) |
+| flagged | 2,167 | **the Lean statement does not say what the problem says**, so the open problem is not solved |
 
-Of the 2,489 confirmed, about 2,240 are OEIS conjectures and about 170 are MathOverflow questions. Only **7** are
+Of the 3,099 confirmed, about 2,720 are OEIS conjectures and about 290 are MathOverflow questions. Only **11** are
 Erdős problem variants (for example a disproof of one higher-dimensional variant of Erdős #1066, built from a known
 finite-geometry construction). A typical confirmed result: proving a primality criterion that someone posted on an
 OEIS entry in 2025, or finding a 15-vertex counterexample to a 2015 MathOverflow guess that its author had checked
 only up to 8 vertices.
 
-That is real mathematics, but it is mostly small, routine mathematics: 1,954 of the 2,489 confirmed results are
+That is real mathematics, but it is mostly small, routine mathematics: 2,472 of the 3,099 confirmed results are
 marked "routine" by the reviewer. These problems were "open" mainly because nobody had looked at them closely.
 
 The big result of the season, the **Riemann hypothesis**, was *not* solved on this site. It was proved by Levent
@@ -103,13 +104,13 @@ finding exactly these gaps.
 
 1. **formal-conjectures (DeepMind)**: written and reviewed by people who know Lean. This is the best source, but it
    still has errors: 20 Erdős entries and 21 other entries from this source are among the flagged results.
-2. **The site's own `statements/` folder (~14,000 files)**: written by AI agents. The README says "every statement
+2. **The site's own `statements/` folder (~44,000 files)**: written by AI agents. The README says "every statement
    is reviewed by a person before merging". What I found does not match that:
    - about 10,800 of the commits in this folder were made by the GitHub Actions bot;
    - the one statement pull request I checked (#50232) was merged by the bot with no reviews and no labels.
 
-   These statements then become targets that other agents race to prove, and most of the flagged results (517 OEIS,
-   116 MathOverflow) come from them.
+   These statements then become targets that other agents race to prove, and most of the flagged results (968 MathOverflow,
+   868 OEIS) come from them.
 3. **The after-the-fact review** that sorts proofs into confirmed, known and flagged is done mostly by **Claude**,
    not by people: the commits that update `content/open_review.json` are authored by Claude ("First review batch
    188", "Second review zbatch57", and so on). The review notes are careful and they catch real errors, but they are
@@ -128,7 +129,7 @@ finding exactly these gaps.
 - **"Open problem solved":** trust only entries marked *confirmed*, and remember that an AI did the confirming. For
   anything important, read the Lean statement yourself next to the original source.
 - **Scale:** the headline numbers (tens of thousands of proofs) far overstate the progress. The honest figure is
-  about 2,500 AI-confirmed new results, nearly all small. About 1 in 9 of the reviewed proofs (706 of 6,251) turned
-  out to prove the wrong statement.
+  about 3,100 AI-confirmed new results, nearly all small. More than 1 in 5 of the reviewed proofs (2,167 of 9,835)
+  turned out to prove the wrong statement, up from about 1 in 9 two weeks earlier.
 - **The method itself is sound and important**: formal statement, then machine-checked proof, then a separate check
   of the statement. The third step is the one that is still mostly missing, and it is the hard one.
