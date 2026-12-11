@@ -5,6 +5,7 @@ Notes from learning things from first principles: questions asked, and answers w
 ## Contents
 
 - [math/lefttosolve.md](math/lefttosolve.md): how lefttosolve.com works, and whether its Lean proofs and statements can be trusted.
+- [science/big-datasets.md](science/big-datasets.md): large open datasets that probably still hide discoveries, and how to choose one.
 
 ## License
 
